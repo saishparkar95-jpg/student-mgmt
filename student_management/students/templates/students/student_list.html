@@ -1,0 +1,22 @@
+student_list.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+</head>
+<body>
+<h2>Students List</h2>
+<a href="{% url 'student_add' %}">
+    Add New Student
+</a>
+<hr>
+{% for student in students %}
+    <p>
+        <a href="{% url 'student_detail' student.id %}">
+            {{ student.name }}
+        </a>
+    </p>
+{% endfor %}
+</body>
+</html>
